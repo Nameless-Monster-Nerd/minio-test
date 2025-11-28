@@ -1,0 +1,28 @@
+http:
+  routers:
+    minio-api:
+      entryPoints:
+        - web
+      rule: Host(`minio.local`)
+      service: minio-api
+    minio-console:
+      entryPoints:
+        - web
+      rule: Host(`minio-console.local`)
+      service: minio-console
+
+  services:
+    minio-api:
+      loadBalancer:
+        servers:
+          - url: http://minio1:9000
+          - url: http://minio2:9000
+          - url: http://minio3:9000
+          - url: http://minio4:9000
+    minio-console:
+      loadBalancer:
+        servers:
+          - url: http://minio1:9001
+          - url: http://minio2:9001
+          - url: http://minio3:9001
+          - url: http://minio4:9001
